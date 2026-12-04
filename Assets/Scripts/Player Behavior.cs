@@ -41,7 +41,6 @@ public class PlayerBehavior : MonoBehaviour
         {
             if (context.performed)
                 StartCoroutine(SprintingCoroutine());
-            }
         }
 
         private IEnumerator SprintingCoroutine()
