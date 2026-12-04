@@ -47,7 +47,7 @@ public class PlayerBehavior : MonoBehaviour
         private IEnumerator SprintingCoroutine()
         {
             PlayerSpeed = sprintingSpeed;
-            yield return new WaitForSeconds(.75f);
+            yield return new WaitForSeconds(.25f);
             PlayerSpeed = 5;
         }
 }
