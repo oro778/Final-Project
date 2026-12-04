@@ -4,9 +4,12 @@ using System.Collections;
 
 public class PlayerBehavior : MonoBehaviour
 {
-    //Properties
-    public Rigidbody2D playerBody; 
-    public float PlayerSpeed;
+    //Grab input system
+    Player_Input _input;
+    
+    //standard movement
+    public Rigidbody2D playerBody;
+    public float playerStandardSpeed;
 
     private float HorizontalMovement;
     private float VerticalMovement;
