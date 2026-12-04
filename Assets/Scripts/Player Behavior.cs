@@ -22,6 +22,7 @@ public class PlayerBehavior : MonoBehaviour
                 VerticalMovement* PlayerSpeed);
             playerBody.linearVelocity = newVelocity;
         }
+        
         public void Move(InputAction.CallbackContext context)
         {
             //if WASD keys are pressed, reads horizontal movement reads the value of a/d and puts it along the x-axis. Same goes for y
