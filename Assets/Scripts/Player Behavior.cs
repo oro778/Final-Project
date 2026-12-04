@@ -19,21 +19,10 @@ public class PlayerBehavior : MonoBehaviour
             Vector2 newVelocity = new Vector2 (HorizontalMovement*PlayerSpeed,
                 VerticalMovement* PlayerSpeed);
             playerBody.linearVelocity = newVelocity;
-
-        // //movement Vector 3
-        // Vector3 newVelocity = new Vector3 (HorizontalMovement*PlayerSpeed, VerticalMovement*PlayerSpeed, playerRotation*RotationSpeed);
-        // playerBody.linearVelocity = newVelocity;
-    }
-
-    public void Move(InputAction.CallbackContext context)
-    {
-        HorizontalMovement = context.ReadValue<Vector2>().x;
-        VerticalMovement = context.ReadValue<Vector2>().y;
-    }
-
-    // public void Look(InputAction.CallbackContext context)
-    // {
-    //     playerRotation = context.ReadValue<Vector3>().x;
-    //     playerRotation = context.ReadValue<Vector3>().y;
-    // }
+        }
+        public void Move(InputAction.CallbackContext context)
+        {
+            HorizontalMovement = context.ReadValue<Vector2>().x;
+            VerticalMovement = context.ReadValue<Vector2>().y;
+        }
 }
