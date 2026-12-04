@@ -8,19 +8,37 @@
 //     public float maxSpeed;  //setting max speed
 //     float speed;
 
-//     float step = Mathf.PI / 60;
-//     float timeVar = 0;
-//     float rotationRange = 120;                  //  How far should the object rotate to find a new direction?
-//     float baseDirection = 0;
+    //Methods
+    //what is called on the first frame
+    private void Awake()
+    {
+        enemy = GetComponent<Rigidbody2D>();    //get enemy component
+        wall = GetComponent<Collider2D>();    //get wall component
+    }
+    
+    //First Frame
+    void Start()
+    {
+        _target = GameObject.Find("Player").transform;   //looks for the player and sets target on player
+    }
 
-//     // Update is called once per frame
-//     void Update()
-//     {
-//         randomDirection = new Vector3(0, Mathf.Sin(timeVar) * (rotationRange / 2) + baseDirection, 0); //   Moving at random angles 
-//         timeVar += step;
-//         speed = Random.Range(minSpeed, maxSpeed);              //      Change this range of numbers to change speed
-//         GetComponent<Rigidbody>().AddForce(transform.forward * speed);
-//         transform.Rotate(randomDirection * Time.deltaTime * 10.0f);    
+    // Updates after first frame
+    void Update()
+    {
+        _distance = Vector2.Distance(transform.position, _target.transform.position);
+        Vector2 moveDirection = _target.transform.position - transform.position;
         
-//     }
-// }
+        //read distance to the player and moves the enemy towards the player
+        if(_distance < 4)
+        {
+            transform.position = Vector2.MoveTowards(transform.position,
+                _target.transform.position,
+                speed * Time.deltaTime);
+        }
+    }
+
+    private void FixedUpdate()
+    {
+        enemy.linearVelocity = new Vector2(_moveDirection.x, _moveDirection.y) * speed;   //updates the path of the enemy to the player
+    }
+}
