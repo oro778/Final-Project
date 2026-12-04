@@ -13,17 +13,11 @@ public class PlayerBehavior : MonoBehaviour
         private float VerticalMovement;
         private float Rotation;
 
-    // Update is called once per frame
-    void Update()
-    {
-        //movement Vector3; 
-        // Vector3 newVelocity = new Vector3 (HorizontalMovement*PlayerSpeed,
-        //     VerticalMovement*PlayerSpeed, playerRotation*mousePos);
-        //     playerBody.linearVelocity = newVelocity;
-
-        //movement Vector2
-        Vector2 newVelocity = new Vector2 (HorizontalMovement*PlayerSpeed,
-            VerticalMovement*PlayerSpeed);
+        // Update is called once per frame
+        void Update()
+        {
+            Vector2 newVelocity = new Vector2 (HorizontalMovement*PlayerSpeed,
+                VerticalMovement* PlayerSpeed);
             playerBody.linearVelocity = newVelocity;
 
         // //movement Vector 3
