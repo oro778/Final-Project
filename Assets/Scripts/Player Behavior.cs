@@ -17,7 +17,8 @@ public class PlayerBehavior : MonoBehaviour
         // Update is called once per frame
         void Update()
         {
-            Vector2 newVelocity = new Vector2 (HorizontalMovement*PlayerSpeed,
+            //player moving around the screen
+            var newVelocity = new Vector2 (HorizontalMovement*PlayerSpeed,
                 VerticalMovement* PlayerSpeed);
             playerBody.linearVelocity = newVelocity;
         }
