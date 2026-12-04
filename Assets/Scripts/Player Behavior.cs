@@ -22,7 +22,15 @@ public class PlayerBehavior : MonoBehaviour
         }
         public void Move(InputAction.CallbackContext context)
         {
-            HorizontalMovement = context.ReadValue<Vector2>().x;
-            VerticalMovement = context.ReadValue<Vector2>().y;
+            //if WASD keys are pressed, reads horizontal movement reads the value of a/d and puts it along the x-axis. Same goes for y
+            if (context.performed)
+            {
+                HorizontalMovement = context.ReadValue<Vector2>().x;
+                VerticalMovement = context.ReadValue<Vector2>().y;
+            } else {
+                //if the keys are not being pressed, the player stops moving
+                HorizontalMovement = 0;
+                VerticalMovement = 0;
+            }
         }
 }
