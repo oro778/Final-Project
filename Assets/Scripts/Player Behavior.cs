@@ -33,4 +33,19 @@ public class PlayerBehavior : MonoBehaviour
                 VerticalMovement = 0;
             }
         }
+
+        public void Sprint(InputAction.CallbackContext context)
+        {
+            if (context.performed)
+            {
+                StartCoroutine(SprintingCoroutine());
+            }
+        }
+
+        private IEnumerator SprintingCoroutine()
+        {
+            PlayerSpeed = sprintingSpeed;
+            yield return new WaitForSeconds(.75f);
+            PlayerSpeed = 5;
+        }
 }
