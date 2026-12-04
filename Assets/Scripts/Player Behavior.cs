@@ -40,7 +40,6 @@ public class PlayerBehavior : MonoBehaviour
         public void Sprint(InputAction.CallbackContext context)
         {
             if (context.performed)
-            {
                 StartCoroutine(SprintingCoroutine());
             }
         }
