@@ -6,18 +6,12 @@ public class PlayerBehavior : MonoBehaviour
 {
     //Grab input system
     Player_Input _input;
-    
-    //standard movement
-    public Rigidbody2D playerBody;
-    public float playerStandardSpeed;
-
-    private float HorizontalMovement;
-    private float VerticalMovement;
-
-    private Vector3 mousePos;
-    private Vector3 direction;
-    private float playerRotation;
-    private float RotationSpeed;
+        //Properties
+        public Rigidbody2D playerBody;
+        public float PlayerSpeed;
+        private float HorizontalMovement;
+        private float VerticalMovement;
+        private float Rotation;
 
     // Update is called once per frame
     void Update()
