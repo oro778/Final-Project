@@ -12,6 +12,7 @@ public class PlayerBehavior : MonoBehaviour
         private float HorizontalMovement;
         private float VerticalMovement;
         private float Rotation;
+        private float sprintingSpeed = 15f;
 
         // Update is called once per frame
         void Update()
