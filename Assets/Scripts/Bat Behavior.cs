@@ -1,16 +1,27 @@
-// using UnityEngine;
-// using System.Collection;
+using System;
+using UnityEngine;
+using System.Collections;
+using UnityEngine.Serialization;
 
-// public class BatBehavior : MonoBehaviour
-// {
+public class BatBehavior : MonoBehaviour
+{
+    //Properties
+    public Rigidbody2D enemy;
+    public float speed = 2f;
+    
+    //direction of the target: idle walking
+    Transform _target;
+    Vector2 _moveDirection;
+    
+    //relative to player
+    private float _distanceToPlayer;
+    private bool _playerTargeted;
+    
+    private Transform _currentPosition;
+    public GameObject pointA;
 
-//     public float minSpeed;  //setting min speed
-//     public float maxSpeed;  //setting max speed
-//     float speed;
-
-    //Methods
-    //what is called on the first frame
-    private void Awake()
+//shoot me with a gun. I fucked up the commit ohhhhh jesus.
+    void Awake()
     {
         enemy = GetComponent<Rigidbody2D>();    //get enemy component
         wall = GetComponent<Collider2D>();    //get wall component
